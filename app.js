@@ -11,7 +11,7 @@ App({
       // 初始化时尝试登录（不强制获取用户信息）
       // 注意：如果云函数未部署，这里会失败，但不影响后续使用
       wx.cloud.callFunction({
-        name: 'login_v2',
+        name: 'login',
         data: {},
         success: res => {
           if (res.result) {

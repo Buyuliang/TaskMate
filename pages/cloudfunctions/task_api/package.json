@@ -1,9 +1,0 @@
-{
-  "name": "task_api",
-  "version": "1.0.0",
-  "description": "待办事项API云函数",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "~2.6.3"
-  }
-}

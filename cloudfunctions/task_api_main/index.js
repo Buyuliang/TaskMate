@@ -6,17 +6,6 @@ cloud.init({
 
 const db = cloud.database()
 const todosCollection = db.collection('todos')
-const usersCollection = db.collection('users')
-
-async function getSharedUserOpenids() {
-  try {
-    const result = await usersCollection.where({ is_shared: true }).get()
-    return result.data.map((user) => user.openid)
-  } catch (err) {
-    console.error('获取共享用户列表失败:', err)
-    return []
-  }
-}
 
 async function checkUser(openid) {
   // 需求变更：所有登录用户都有权限

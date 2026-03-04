@@ -23,7 +23,7 @@ Page({
       // 如果没有openid，尝试登录
       if (!this.data.userOpenid) {
         wx.cloud.callFunction({
-          name: 'login_v2',
+          name: 'login',
           data: {},
           success: res => {
             if (res.result && res.result.openid) {

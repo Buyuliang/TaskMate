@@ -41,7 +41,7 @@ Page({
         success: (res) => {
           // 调用登录云函数，传入用户信息
           wx.cloud.callFunction({
-            name: 'login_v2',
+            name: 'login',
             data: { userInfo: res.userInfo },
             success: loginRes => {
               if (!loginRes.result || !loginRes.result.openid) {
@@ -65,7 +65,7 @@ Page({
         fail: (err) => {
           // 用户拒绝授权，使用基础登录
           wx.cloud.callFunction({
-            name: 'login_v2',
+            name: 'login',
             data: {},
             success: loginRes => {
               if (!loginRes.result || !loginRes.result.openid) {
