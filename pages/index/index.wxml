@@ -1,0 +1,108 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 用户信息显示 -->
+  <view class="user-info" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <view class="user-meta">
+      <text class="nickname">{{userInfo.nickname}}</text>
+      <text class="switch-login" bindtap="switchUserLogin">切换登录</text>
+    </view>
+  </view>
+
+  <!-- 日历日期选择 -->
+  <view class="calendar-card">
+    <text class="calendar-label">视图模式</text>
+    <picker mode="selector" range="{{viewModeOptions}}" value="{{viewMode === 'month' ? 0 : 1}}" bindchange="onViewModeChange">
+      <view class="calendar-value">
+        <text>{{viewMode === 'month' ? '月视图' : '日视图'}}</text>
+        <text class="calendar-arrow">></text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="calendar-card" wx:if="{{viewMode === 'month'}}">
+    <text class="calendar-label">选择月份</text>
+    <picker mode="date" fields="month" value="{{selectedMonth}}" bindchange="onMonthChange">
+      <view class="calendar-value">
+        <text>{{selectedMonth}}</text>
+        <text class="calendar-arrow">></text>
+      </view>
+    </picker>
+
+    <view class="month-calendar">
+      <view class="week-header">
+        <text class="week-item" wx:for="{{calendarWeekdays}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="days-grid">
+        <view
+          class="day-cell {{item.inMonth ? '' : 'day-out'}} {{item.isSelected ? 'day-selected' : ''}} {{item.isToday ? 'day-today' : ''}}"
+          wx:for="{{calendarDays}}"
+          wx:key="date"
+          data-date="{{item.date}}"
+          data-inmonth="{{item.inMonth}}"
+          bindtap="onCalendarDayTap"
+        >
+          <text class="day-num">{{item.day}}</text>
+          <text class="day-dot" wx:if="{{item.todoCount > 0}}">{{item.todoCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="calendar-card" wx:if="{{viewMode === 'day'}}">
+    <text class="calendar-label">选择日期</text>
+    <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+      <view class="calendar-value">
+        <text>{{selectedDate}}</text>
+        <text class="calendar-arrow">></text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 新增待办按钮 -->
+  <button class="add-btn" bindtap="addTodo">+ 为 {{selectedDate}} 新增待办</button>
+
+  <!-- 按日期分组的待办日志 -->
+  <view class="log-container">
+    <block wx:for="{{displayTodosByDate}}" wx:key="date">
+      <!-- 日期标题 -->
+      <view class="log-date-header">
+        <view class="date-line"></view>
+        <text class="date-text">{{item.dateDisplay}}</text>
+        <view class="date-line"></view>
+      </view>
+
+      <!-- 该日期的待办列表 -->
+      <view class="log-items">
+        <view 
+          class="log-item {{todo.status === 'done' ? 'done' : ''}}" 
+          wx:for="{{item.todos}}" 
+          wx:for-item="todo"
+          wx:key="_id"
+        >
+          <view class="log-item-content">
+            <view class="status-dot status-{{todo.status}}"></view>
+            <text class="todo-text {{todo.status === 'done' ? 'done-text' : ''}}">{{todo.title}}</text>
+          </view>
+          <view class="log-item-actions">
+            <picker mode="selector" range="{{statusOptions}}" value="{{todo.statusIndex}}" data-id="{{todo._id}}" data-status="{{todo.status}}" bindchange="onTodoStatusChange">
+              <text class="status-btn status-btn-{{todo.status}}">{{statusOptions[todo.statusIndex]}}</text>
+            </picker>
+            <text 
+              class="delete-btn" 
+              data-id="{{todo._id}}" 
+              bindtap="deleteTodo"
+              wx:if="{{todo.owner === userOpenid}}"
+            >删除</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{displayTodosByDate.length === 0}}">
+      <text wx:if="{{viewMode === 'month'}}">该日期暂无待办事项</text>
+      <text wx:elif="{{viewMode === 'day'}}">该日期暂无待办事项</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,289 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 用户信息 */
+.user-info {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.switch-login {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #667eea;
+}
+
+.calendar-card {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.calendar-label {
+  font-size: 26rpx;
+  color: #888;
+}
+
+.calendar-value {
+  margin-top: 10rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.calendar-arrow {
+  color: #999;
+}
+
+.month-calendar {
+  margin-top: 18rpx;
+}
+
+.week-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8rpx;
+}
+
+.week-item {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  padding: 8rpx 0;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8rpx;
+}
+
+.day-cell {
+  min-height: 88rpx;
+  border-radius: 10rpx;
+  background-color: #f8f9fb;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.day-out {
+  opacity: 0.35;
+}
+
+.day-num {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.day-dot {
+  margin-top: 4rpx;
+  min-width: 30rpx;
+  padding: 0 6rpx;
+  border-radius: 14rpx;
+  line-height: 28rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #fff;
+  background-color: #667eea;
+}
+
+.day-selected {
+  background-color: #667eea;
+}
+
+.day-selected .day-num {
+  color: #fff;
+}
+
+.day-selected .day-dot {
+  background-color: #fff;
+  color: #667eea;
+}
+
+.day-today {
+  border: 2rpx solid #667eea;
+}
+
+/* 添加按钮 */
+.add-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  margin-bottom: 30rpx;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+/* 日志容器 */
+.log-container {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 日期标题 */
+.log-date-header {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0 20rpx 0;
+  position: relative;
+}
+
+.log-date-header:first-child {
+  margin-top: 0;
+}
+
+.date-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+}
+
+.date-text {
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 日志项列表 */
+.log-items {
+  margin-bottom: 20rpx;
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: all 0.3s;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-item.done {
+  opacity: 0.6;
+}
+
+.log-item-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.status-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.status-todo {
+  background-color: #bdbdbd;
+}
+
+.status-doing {
+  background-color: #ffb300;
+}
+
+.status-done {
+  background-color: #2ecc71;
+}
+
+.todo-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.todo-text.done-text {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.log-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.status-btn {
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.status-btn-todo {
+  color: #666;
+  background-color: #f0f0f0;
+}
+
+.status-btn-doing {
+  color: #9a6a00;
+  background-color: #fff4d6;
+}
+
+.status-btn-done {
+  color: #128048;
+  background-color: #def7e8;
+}
+
+.delete-btn {
+  color: #ff4949;
+  font-size: 26rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 6rpx;
+  background-color: #fff5f5;
+}
+
+.delete-btn:active {
+  background-color: #ffe5e5;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

@@ -1,0 +1,36 @@
+<!-- pages/add/add.wxml -->
+<view class="add-container">
+  <view class="date-section">
+    <text class="date-label">日期</text>
+    <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+      <view class="date-value">
+        <text>{{selectedDate}}</text>
+        <text class="date-arrow">></text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="input-section">
+    <textarea 
+      class="todo-input"
+      placeholder="输入待办事项..." 
+      bindinput="inputChange" 
+      value="{{title}}"
+      maxlength="200"
+      auto-height
+      show-confirm-bar="{{false}}"
+    ></textarea>
+  </view>
+
+  <view class="status-section">
+    <text class="status-label">状态</text>
+    <picker mode="selector" range="{{statusOptions}}" value="{{selectedStatusIndex}}" bindchange="onStatusChange">
+      <view class="status-value">
+        <text>{{statusOptions[selectedStatusIndex]}}</text>
+        <text class="status-arrow">></text>
+      </view>
+    </picker>
+  </view>
+  
+  <button class="submit-btn" bindtap="addTodo">添加待办</button>
+</view>

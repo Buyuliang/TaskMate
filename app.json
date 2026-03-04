@@ -1,0 +1,14 @@
+{
+    "lazyCodeLoading": "requiredComponents",
+    "pages": [
+      "pages/index/index",
+      "pages/add/add"
+    ],
+    "window": {
+      "backgroundTextStyle": "light",
+      "navigationBarBackgroundColor": "#ffffff",
+      "navigationBarTitleText": "代办日志",
+      "navigationBarTextStyle": "black"
+    },
+    "cloud": true
+  }
